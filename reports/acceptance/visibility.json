@@ -1,0 +1,22 @@
+{
+  "report_correction": {
+    "event": "effective_final_report_correction_visible",
+    "batch_id": "B-CH-003-CORR",
+    "report_id": "R-CH-003-04799-v2",
+    "replaces_report_id": "R-CH-003-04799-v1",
+    "logical_visible_t": 49200,
+    "wall_visible_at": "2026-12-10T16:52:12.867185+00:00",
+    "monotonic_ns": 15322855378410
+  },
+  "arrangement_round2": {
+    "event": "round2_arrangement_visible",
+    "run_id": "ROUND2-CORRECTED",
+    "logical_round_t": 50000,
+    "wall_visible_at": "2026-12-10T16:52:13.827895+00:00",
+    "monotonic_ns": 15323816084983,
+    "issued_receipt_ids": [
+      "RCP-ROUND2-CORRECTED-APP-CH003-A",
+      "RCP-ROUND2-CORRECTED-APP-CH012-A"
+    ]
+  }
+}

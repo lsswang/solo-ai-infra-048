@@ -1,0 +1,745 @@
+{
+  "acceptance_passed": true,
+  "started_at": "2026-12-10T16:52:04.390916+00:00",
+  "finished_at": "2026-12-10T16:52:13.829617+00:00",
+  "elapsed_seconds": 9.4386753889994,
+  "case_dir": "/workspace/data/case",
+  "out_dir": "/workspace/reports/acceptance",
+  "criteria": {
+    "accuracy_abs_error_limit": 1e-09,
+    "benchmark_run_seconds_limit": 8.0,
+    "extra_peak_rss_mib_limit": 80.0,
+    "workload": "32 chambers x 4800 valid moments"
+  },
+  "checks": [
+    {
+      "id": "accuracy-all-32-within-1e-9",
+      "name": "32 chambers vs independent Decimal normalized reference",
+      "passed": true,
+      "detail": {
+        "max_absolute_error": 4.432010314303625e-13,
+        "max_error_chamber": "CH-004",
+        "tolerance": 1e-09,
+        "compared": 32
+      }
+    },
+    {
+      "id": "risk-order-interpretable",
+      "name": "descending credible shares agree with high-precision order",
+      "passed": true,
+      "detail": {
+        "order": [
+          "CH-003",
+          "CH-007",
+          "CH-010",
+          "CH-013",
+          "CH-008",
+          "CH-012",
+          "CH-001",
+          "CH-004",
+          "CH-028",
+          "CH-006",
+          "CH-005",
+          "CH-011",
+          "CH-027",
+          "CH-017",
+          "CH-029",
+          "CH-025",
+          "CH-016",
+          "CH-022",
+          "CH-015",
+          "CH-026",
+          "CH-032",
+          "CH-020",
+          "CH-023",
+          "CH-019",
+          "CH-031",
+          "CH-024",
+          "CH-030",
+          "CH-018",
+          "CH-014",
+          "CH-021",
+          "CH-002",
+          "CH-009"
+        ],
+        "inversions": [],
+        "top_5": [
+          [
+            "CH-003",
+            1.0
+          ],
+          [
+            "CH-007",
+            1.0
+          ],
+          [
+            "CH-010",
+            1.0
+          ],
+          [
+            "CH-013",
+            0.9996300615403902
+          ],
+          [
+            "CH-008",
+            0.9994686792597455
+          ]
+        ]
+      }
+    },
+    {
+      "id": "special-night-ch001-high",
+      "name": "CH-001 overnight rare concatenation ends stopped",
+      "passed": true,
+      "detail": {
+        "risk": 0.9994235617293142,
+        "terminal_group": "S_A"
+      }
+    },
+    {
+      "id": "special-quiet-ch009-low",
+      "name": "CH-009 remains below approval line",
+      "passed": true,
+      "detail": {
+        "risk": 3.267544975647922e-05
+      }
+    },
+    {
+      "id": "reception-order-and-duplicates-invariant",
+      "name": "shuffled JSONL reception order and exact duplicate redelivery align to site time",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "id": "legal-segmentation-invariant",
+      "name": "variable legal chunks fed sequentially match full-sequence log forward",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "id": "reverse-tape-trap",
+      "name": "CH-002 correct chronological endpoint is quiet; reversed analysis is stopped",
+      "passed": true,
+      "detail": {
+        "chronological_risk": 6.788090293459106e-05,
+        "reversed_risk": 1.0,
+        "reversed_terminal_report": {
+          "t": 0,
+          "report_id": "R-CH-002-00000",
+          "batch_id": "B-CH-002-NIGHT",
+          "group": "NIGHT_R",
+          "table_id": "T-CH-002-v1",
+          "log_lr_stop_vs_static": 25.87839707349755
+        }
+      }
+    },
+    {
+      "id": "correction-crosses-line",
+      "name": "CH-003 signed final report correction changes below-line to above-line",
+      "passed": true,
+      "detail": {
+        "old_risk": 3.749999999915812e-20,
+        "old_final_report": "R-CH-003-04799-v1",
+        "old_final_group": "FINAL_Q",
+        "corrected_risk": 1.0,
+        "corrected_final_report": "R-CH-003-04799-v2",
+        "corrected_final_group": "FINAL_S",
+        "correction_batch": "B-CH-003-CORR"
+      }
+    },
+    {
+      "id": "segment-anchor-local-replay",
+      "name": "last block anchor replays only corrected suffix and equals full recomputation",
+      "passed": true,
+      "detail": {
+        "anchor_processed": 4608,
+        "anchor_after_index": 4607,
+        "suffix_steps": 192,
+        "full_steps": 4800,
+        "replay_risk": 1.0,
+        "full_risk": 1.0,
+        "abs_diff": 0.0,
+        "strategy": "retain 256-step log-alpha anchors; correct final block replays 192 steps instead of 4800"
+      }
+    },
+    {
+      "id": "pending-edge-reasons",
+      "name": "missing payload, unexplained group, missing registration and duplicate conflict are isolated",
+      "passed": true,
+      "detail": {
+        "CH-MISS": {
+          "status": "PENDING",
+          "reason_code": "MISSING_READ_PAYLOAD",
+          "detail": "report_id=R-CH-MISS-00120-UNREADABLE"
+        },
+        "CH-UNKNOWN": {
+          "status": "PENDING",
+          "reason_code": "UNKNOWN_READING_GROUP",
+          "detail": "group=G_NOT_IN_APPROVED_OPPORTUNITY_TABLE; report_id=R-CH-UNKNOWN-00200"
+        },
+        "CH-NOREG": {
+          "status": "PENDING",
+          "reason_code": "MISSING_REGISTRATION",
+          "detail": null
+        },
+        "CH-DUPCONFLICT": {
+          "status": "PENDING",
+          "reason_code": "DUPLICATE_ID_CONFLICT",
+          "detail": [
+            {
+              "report_id": "R-CH-DUPCONFLICT-00010",
+              "line": 101
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "round1-correction-ch003-rejected-below-line",
+      "name": "original signed CH-003 report produces below-line rejection",
+      "passed": true,
+      "detail": {
+        "decision": {
+          "run_id": "ROUND1-INITIAL",
+          "application_id": "APP-CH003-A",
+          "chamber_id": "CH-003",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921532.8660522,
+          "decision": "REJECTED",
+          "reason_code": "BELOW_APPROVAL_LINE",
+          "risk_stop": 3.749999999915812e-20,
+          "approval_line": 0.85,
+          "report_batch_ids": [
+            "B-CH-003-INIT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "round1-shift-b-full",
+      "name": "two Shift-B slots go to CH-006/CH-007; CH-008 gets SHIFT_FULL",
+      "passed": true,
+      "detail": {
+        "decision": {
+          "run_id": "ROUND1-INITIAL",
+          "application_id": "APP-CH008-B",
+          "chamber_id": "CH-008",
+          "shift_id": "SHIFT-B",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921532.8660522,
+          "decision": "REJECTED",
+          "reason_code": "SHIFT_FULL",
+          "risk_stop": 0.9994686792597455,
+          "approval_line": 0.85,
+          "capacity": 2,
+          "occupied_before": 2,
+          "available_before": 0,
+          "report_batch_ids": [
+            "B-CH-008-NIGHT"
+          ]
+        },
+        "shift_b_occupancy": 2
+      }
+    },
+    {
+      "id": "round1-pending-reasons",
+      "name": "missing read, unknown report and missing registration produce distinct pending reasons",
+      "passed": true,
+      "detail": {
+        "missing": {
+          "run_id": "ROUND1-INITIAL",
+          "application_id": "APP-CH-MISS-A",
+          "chamber_id": "CH-MISS",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921532.8660522,
+          "decision": "REJECTED",
+          "reason_code": "PENDING_REVIEW:MISSING_READ_PAYLOAD"
+        },
+        "unknown": {
+          "run_id": "ROUND1-INITIAL",
+          "application_id": "APP-CH-UNKNOWN-A",
+          "chamber_id": "CH-UNKNOWN",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921532.8660522,
+          "decision": "REJECTED",
+          "reason_code": "PENDING_REVIEW:UNKNOWN_READING_GROUP"
+        },
+        "no_registration": {
+          "run_id": "ROUND1-INITIAL",
+          "application_id": "APP-CH-NOREG-A",
+          "chamber_id": "CH-NOREG",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921532.8660522,
+          "decision": "REJECTED",
+          "reason_code": "PENDING_REVIEW:MISSING_REGISTRATION"
+        }
+      }
+    },
+    {
+      "id": "round1-below-line-reason",
+      "name": "CH-009 rejected with BELOW_APPROVAL_LINE",
+      "passed": true,
+      "detail": {
+        "decision": {
+          "run_id": "ROUND1-INITIAL",
+          "application_id": "APP-CH009-A",
+          "chamber_id": "CH-009",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921532.8660522,
+          "decision": "REJECTED",
+          "reason_code": "BELOW_APPROVAL_LINE",
+          "risk_stop": 3.267544975647922e-05,
+          "approval_line": 0.85,
+          "report_batch_ids": [
+            "B-CH-009-NIGHT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "round1-a-old-signed-receipt",
+      "name": "CH-004 original application has a sealed old arrangement before permission withdrawal",
+      "passed": true,
+      "detail": {
+        "receipt": {
+          "receipt_id": "RCP-ROUND1-INITIAL-APP-CH004-ORIG",
+          "run_id": "ROUND1-INITIAL",
+          "application_id": "APP-CH004-ORIG",
+          "chamber_id": "CH-004",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "status": "ISSUED",
+          "decision": "ISSUED",
+          "reason_code": "APPROVED_HIGH_RISK",
+          "risk_stop": 0.9993916272221902,
+          "approval_line": 0.85,
+          "risk_snapshot_digest": "2406a534d05d09dde7bd472ea4f03e99f07634fbc2449d4b4e39341ce85e4d76",
+          "report_batch_ids": [
+            "B-CH-004-NIGHT"
+          ],
+          "terminal_report_id": "R-CH-004-04799",
+          "directory_version": 1,
+          "issued_wall_time": 1796921532.8660522,
+          "issued_logical_t": 48100,
+          "seal": "2a4cb03d71702ac6607bdeb346e9bcf3fbff1dbb86e20fa9717ff611c95f9615"
+        }
+      }
+    },
+    {
+      "id": "independent-roster-withdrawal-applied",
+      "name": "independent workstation removes CH-004 authorization while quota remains six",
+      "passed": true,
+      "detail": {
+        "directory": {
+          "shift_id": "SHIFT-A",
+          "name": "夜检一班（提前拆检）",
+          "capacity": 6,
+          "version": 2,
+          "source": "removable-roster-workstation",
+          "visible_t": 47000,
+          "authorized_chamber_ids": [
+            "CH-001",
+            "CH-003",
+            "CH-005",
+            "CH-009",
+            "CH-010",
+            "CH-012",
+            "CH-MISS",
+            "CH-UNKNOWN"
+          ]
+        },
+        "application_duplicates_collapsed": 1
+      }
+    },
+    {
+      "id": "round2-corrected-ch003-issued",
+      "name": "same fixed CH-003 application is now issued after the final-report correction",
+      "passed": true,
+      "detail": {
+        "decision": {
+          "run_id": "ROUND2-CORRECTED",
+          "application_id": "APP-CH003-A",
+          "chamber_id": "CH-003",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921533.8278527,
+          "decision": "ISSUED",
+          "reason_code": "APPROVED_HIGH_RISK",
+          "receipt_id": "RCP-ROUND2-CORRECTED-APP-CH003-A",
+          "risk_stop": 1.0,
+          "capacity": 6,
+          "occupied_before": 4,
+          "occupancy_after": 5,
+          "receipt_seal": "11b97cfc9d0677f2cca03082039601bf715bbfae8324200349405c3bdb301e04"
+        },
+        "receipt": {
+          "receipt_id": "RCP-ROUND2-CORRECTED-APP-CH003-A",
+          "run_id": "ROUND2-CORRECTED",
+          "application_id": "APP-CH003-A",
+          "chamber_id": "CH-003",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "status": "ISSUED",
+          "decision": "ISSUED",
+          "reason_code": "APPROVED_HIGH_RISK",
+          "risk_stop": 1.0,
+          "approval_line": 0.85,
+          "risk_snapshot_digest": "855e489dad3d9e928170c1afbc71c29a8f3878a23fe43c49e790bb81b60f5ea0",
+          "report_batch_ids": [
+            "B-CH-003-CORR",
+            "B-CH-003-INIT"
+          ],
+          "terminal_report_id": "R-CH-003-04799-v2",
+          "directory_version": 2,
+          "issued_wall_time": 1796921533.8278527,
+          "issued_logical_t": 48100,
+          "seal": "11b97cfc9d0677f2cca03082039601bf715bbfae8324200349405c3bdb301e04"
+        }
+      }
+    },
+    {
+      "id": "round2-a-new-application-unauthorized",
+      "name": "CH-004's new application is returned as UNAUTHORIZED; its report and old receipt remain",
+      "passed": true,
+      "detail": {
+        "decision": {
+          "run_id": "ROUND2-CORRECTED",
+          "application_id": "APP-CH004-NEW",
+          "chamber_id": "CH-004",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 49860,
+          "wall_time": 1796921533.8278527,
+          "decision": "REJECTED",
+          "reason_code": "UNAUTHORIZED",
+          "risk_stop": 0.9993916272221902,
+          "approval_line": 0.85,
+          "report_batch_ids": [
+            "B-CH-004-NIGHT"
+          ],
+          "directory_version": 2
+        },
+        "retained_report_risk": 0.9993916272221902,
+        "retained_old_receipt_id": "RCP-ROUND1-INITIAL-APP-CH004-ORIG"
+      }
+    },
+    {
+      "id": "round2-legal-shift-a-chamber-processed",
+      "name": "after A withdrawal, newly added legal CH-012 is issued into the same shift",
+      "passed": true,
+      "detail": {
+        "decision": {
+          "run_id": "ROUND2-CORRECTED",
+          "application_id": "APP-CH012-A",
+          "chamber_id": "CH-012",
+          "shift_id": "SHIFT-A",
+          "slot_units": 1,
+          "submitted_t": 49900,
+          "wall_time": 1796921533.8278527,
+          "decision": "ISSUED",
+          "reason_code": "APPROVED_HIGH_RISK",
+          "receipt_id": "RCP-ROUND2-CORRECTED-APP-CH012-A",
+          "risk_stop": 0.9994310693951783,
+          "capacity": 6,
+          "occupied_before": 5,
+          "occupancy_after": 6,
+          "receipt_seal": "a8a5ea8374a4529359723e306573c3d09b01b110ce9f4b834bc98280061134c1"
+        },
+        "shift_a_occupancy": 6
+      }
+    },
+    {
+      "id": "old-signed-arrangement-replayed-not-reoccupied",
+      "name": "round1 CH-004/CH-001/CH-005/CH-010 receipts replay by stable application id",
+      "passed": true,
+      "detail": {
+        "ch004_orig_decision": {
+          "run_id": "ROUND2-CORRECTED",
+          "application_id": "APP-CH004-ORIG",
+          "chamber_id": "CH-004",
+          "shift_id": "SHIFT-A",
+          "decision": "ISSUED",
+          "reason_code": "IDEMPOTENT_REPLAY",
+          "receipt_id": "RCP-ROUND1-INITIAL-APP-CH004-ORIG",
+          "occupancy_after": 5,
+          "wall_time": 1796921533.8278527,
+          "replayed": true
+        },
+        "shift_a_occupancy": 6,
+        "shift_b_occupancy": 2
+      }
+    },
+    {
+      "id": "round2-ch008-still-full-reason-queryable",
+      "name": "CH-008 rejection remains independently explainable as SHIFT_FULL",
+      "passed": true,
+      "detail": {
+        "decision": {
+          "run_id": "ROUND2-CORRECTED",
+          "application_id": "APP-CH008-B",
+          "chamber_id": "CH-008",
+          "shift_id": "SHIFT-B",
+          "slot_units": 1,
+          "submitted_t": 48100,
+          "wall_time": 1796921533.8278527,
+          "decision": "REJECTED",
+          "reason_code": "SHIFT_FULL",
+          "risk_stop": 0.9994686792597455,
+          "approval_line": 0.85,
+          "capacity": 2,
+          "occupied_before": 2,
+          "available_before": 0,
+          "report_batch_ids": [
+            "B-CH-008-NIGHT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "resend-idempotent-no-double-occupancy",
+      "name": "resubmitting fixed applications replays receipts and never adds slots",
+      "passed": true,
+      "detail": {
+        "receipt_count": 8,
+        "shift_a_occupancy": 6,
+        "shift_b_occupancy": 2,
+        "duplicate_application_lines": 1
+      }
+    },
+    {
+      "id": "benchmark-three-runs-under-8s-rss-80MiB",
+      "name": "warmup then three read->schedule->query runs; clean child RSS",
+      "passed": true,
+      "detail": {
+        "command": [
+          "/opt/solo-ai-infra/bin/python",
+          "-m",
+          "chamber_risk.benchmark",
+          "--case",
+          "/workspace/data/case",
+          "--runs",
+          "3",
+          "--warmup",
+          "1",
+          "--out",
+          "/workspace/reports/acceptance/benchmark.json"
+        ],
+        "returncode": 0,
+        "stderr_tail": "",
+        "benchmark": {
+          "command": "python -m chamber_risk benchmark",
+          "case_dir": "/workspace/data/case",
+          "runs": 3,
+          "warmup": 1,
+          "warmup_seconds": [
+            0.9005594119989837
+          ],
+          "measured_runs": [
+            {
+              "run": 1,
+              "elapsed_seconds": 0.8934732479992817,
+              "query_count": 50,
+              "result_count": 36,
+              "benchmark_chamber_count": 32,
+              "benchmark_valid_moments": 153600,
+              "application_count": 14,
+              "application_duplicates": 1,
+              "decision_summary": {
+                "total": 14,
+                "issued": 7,
+                "rejected": 7,
+                "replayed": 0,
+                "by_reason": {
+                  "PENDING_REVIEW:MISSING_READ_PAYLOAD": 1,
+                  "PENDING_REVIEW:MISSING_REGISTRATION": 1,
+                  "PENDING_REVIEW:UNKNOWN_READING_GROUP": 1,
+                  "APPROVED_HIGH_RISK": 7,
+                  "UNAUTHORIZED": 2,
+                  "SHIFT_FULL": 1,
+                  "BELOW_APPROVAL_LINE": 1
+                }
+              },
+              "peak_rss_mib_after_run": 35.3203125
+            },
+            {
+              "run": 2,
+              "elapsed_seconds": 0.9320936370004347,
+              "query_count": 50,
+              "result_count": 36,
+              "benchmark_chamber_count": 32,
+              "benchmark_valid_moments": 153600,
+              "application_count": 14,
+              "application_duplicates": 1,
+              "decision_summary": {
+                "total": 14,
+                "issued": 7,
+                "rejected": 7,
+                "replayed": 0,
+                "by_reason": {
+                  "PENDING_REVIEW:MISSING_READ_PAYLOAD": 1,
+                  "PENDING_REVIEW:MISSING_REGISTRATION": 1,
+                  "PENDING_REVIEW:UNKNOWN_READING_GROUP": 1,
+                  "APPROVED_HIGH_RISK": 7,
+                  "UNAUTHORIZED": 2,
+                  "SHIFT_FULL": 1,
+                  "BELOW_APPROVAL_LINE": 1
+                }
+              },
+              "peak_rss_mib_after_run": 35.3203125
+            },
+            {
+              "run": 3,
+              "elapsed_seconds": 0.8967036329995608,
+              "query_count": 50,
+              "result_count": 36,
+              "benchmark_chamber_count": 32,
+              "benchmark_valid_moments": 153600,
+              "application_count": 14,
+              "application_duplicates": 1,
+              "decision_summary": {
+                "total": 14,
+                "issued": 7,
+                "rejected": 7,
+                "replayed": 0,
+                "by_reason": {
+                  "PENDING_REVIEW:MISSING_READ_PAYLOAD": 1,
+                  "PENDING_REVIEW:MISSING_REGISTRATION": 1,
+                  "PENDING_REVIEW:UNKNOWN_READING_GROUP": 1,
+                  "APPROVED_HIGH_RISK": 7,
+                  "UNAUTHORIZED": 2,
+                  "SHIFT_FULL": 1,
+                  "BELOW_APPROVAL_LINE": 1
+                }
+              },
+              "peak_rss_mib_after_run": 35.3203125
+            }
+          ],
+          "max_elapsed_seconds": 0.9320936370004347,
+          "min_elapsed_seconds": 0.8934732479992817,
+          "all_under_8_seconds": true,
+          "peak_rss_mib": 35.3203125,
+          "resource_ru_maxrss_mib": 34.94921875,
+          "rss_limit_mib": 80.0,
+          "rss_within_limit": true,
+          "diagnostics_end": {
+            "pid": 421,
+            "ppid": 420,
+            "ru_maxrss_mib": 34.94921875,
+            "ld_preload": null,
+            "pythonpath": null,
+            "pythonmalloc": null,
+            "sys_executable": "/opt/solo-ai-infra/bin/python",
+            "sys_path": [
+              "/workspace",
+              "/usr/lib/python311.zip",
+              "/usr/lib/python3.11",
+              "/usr/lib/python3.11/lib-dynload",
+              "/opt/solo-ai-infra/lib/python3.11/site-packages"
+            ],
+            "proc_status": {
+              "VmPeak": "43436 kB",
+              "VmSize": "42412 kB",
+              "VmHWM": "35788 kB",
+              "VmRSS": "35144 kB",
+              "RssAnon": "26396 kB",
+              "RssFile": "8748 kB"
+            }
+          },
+          "diagnostics_start": {
+            "pid": 421,
+            "ppid": 420,
+            "ru_maxrss_mib": 16.625,
+            "ld_preload": null,
+            "pythonpath": null,
+            "pythonmalloc": null,
+            "sys_executable": "/opt/solo-ai-infra/bin/python",
+            "sys_path": [
+              "/workspace",
+              "/usr/lib/python311.zip",
+              "/usr/lib/python3.11",
+              "/usr/lib/python3.11/lib-dynload",
+              "/opt/solo-ai-infra/lib/python3.11/site-packages"
+            ],
+            "proc_status": {
+              "VmPeak": "23048 kB",
+              "VmSize": "22956 kB",
+              "VmHWM": "16212 kB",
+              "VmRSS": "16212 kB",
+              "RssAnon": "7720 kB",
+              "RssFile": "8492 kB"
+            }
+          },
+          "passed": true,
+          "rss_note": "peak_rss_mib is Linux /proc VmHWM for the benchmark process after exec; resource_ru_maxrss_mib is also recorded."
+        }
+      }
+    }
+  ],
+  "accuracy_summary": {
+    "compared": 32,
+    "max_absolute_error": 4.432010314303625e-13,
+    "max_error_chamber": "CH-004"
+  },
+  "numerical_strategy": {
+    "production": "log-domain forward with stable logsumexp; 256-step log-alpha anchors",
+    "reference": "independent Decimal precision-70 normalized filtered recurrence",
+    "tradeoff": "log accumulation avoids long-product underflow; anchors make final correction replay 192 steps; compact summaries alone would force 4800-step recomputation"
+  },
+  "visibility": {
+    "report_correction": {
+      "event": "effective_final_report_correction_visible",
+      "batch_id": "B-CH-003-CORR",
+      "report_id": "R-CH-003-04799-v2",
+      "replaces_report_id": "R-CH-003-04799-v1",
+      "logical_visible_t": 49200,
+      "wall_visible_at": "2026-12-10T16:52:12.867185+00:00",
+      "monotonic_ns": 15322855378410
+    },
+    "arrangement_round2": {
+      "event": "round2_arrangement_visible",
+      "run_id": "ROUND2-CORRECTED",
+      "logical_round_t": 50000,
+      "wall_visible_at": "2026-12-10T16:52:13.827895+00:00",
+      "monotonic_ns": 15323816084983,
+      "issued_receipt_ids": [
+        "RCP-ROUND2-CORRECTED-APP-CH003-A",
+        "RCP-ROUND2-CORRECTED-APP-CH012-A"
+      ]
+    }
+  },
+  "artifacts": [
+    "accuracy_reference.jsonl",
+    "risk_results_final.jsonl",
+    "segment_anchors.jsonl",
+    "consistency_checks.jsonl",
+    "decisions_round1.jsonl",
+    "receipts_round1.jsonl",
+    "decisions_round2.jsonl",
+    "receipts_round2.jsonl",
+    "stage_risk_snapshots.jsonl",
+    "visibility.json",
+    "benchmark.json"
+  ],
+  "terminal_commands": [
+    "python -m chamber_risk.generate --out data/case",
+    "python -m chamber_risk.accept --case data/case --out reports/acceptance",
+    "python -m chamber_risk.replay --case data/case",
+    "python -m chamber_risk.benchmark --case data/case --runs 3"
+  ]
+}

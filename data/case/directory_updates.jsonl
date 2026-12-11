@@ -1,0 +1,2 @@
+{"type":"quota","update_id":"QUOTA-A-002","shift_id":"SHIFT-A","capacity":6,"version":2,"visible_t":49700,"source":"quota-workstation","note":"名额复核：仍为6"}
+{"type":"authorization","update_id":"AUTH-A-REMOVE-CH004","shift_id":"SHIFT-A","chamber_id":"CH-004","authorized":false,"version":2,"visible_t":49800,"source":"removable-roster-workstation","note":"另一工位独立撤去甲舱 CH-004 拆检许可"}

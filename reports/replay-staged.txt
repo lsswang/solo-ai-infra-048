@@ -1,0 +1,71 @@
+====================================================================================================
+更正/撤权前后的两轮已签安排回放
+====================================================================================================
+
+[ROUND1 原报告/原许可] decisions_round1.jsonl
+application          chamber       shift       decision  reason
+APP-CH-MISS-A        CH-MISS       SHIFT-A     REJECTED  PENDING_REVIEW:MISSING_READ_PAYLOAD
+APP-CH-NOREG-A       CH-NOREG      SHIFT-A     REJECTED  PENDING_REVIEW:MISSING_REGISTRATION
+APP-CH-UNKNOWN-A     CH-UNKNOWN    SHIFT-A     REJECTED  PENDING_REVIEW:UNKNOWN_READING_GROUP
+APP-CH001-A          CH-001        SHIFT-A     ISSUED    APPROVED_HIGH_RISK
+APP-CH003-A          CH-003        SHIFT-A     REJECTED  BELOW_APPROVAL_LINE
+APP-CH004-ORIG       CH-004        SHIFT-A     ISSUED    APPROVED_HIGH_RISK
+APP-CH005-A          CH-005        SHIFT-A     ISSUED    APPROVED_HIGH_RISK
+APP-CH006-B          CH-006        SHIFT-B     ISSUED    APPROVED_HIGH_RISK
+APP-CH007-B          CH-007        SHIFT-B     ISSUED    APPROVED_HIGH_RISK
+APP-CH008-B          CH-008        SHIFT-B     REJECTED  SHIFT_FULL
+APP-CH009-A          CH-009        SHIFT-A     REJECTED  BELOW_APPROVAL_LINE
+APP-CH010-A          CH-010        SHIFT-A     ISSUED    APPROVED_HIGH_RISK
+
+[ROUND2 末段更正/独立撤权后] decisions_round2.jsonl
+application          chamber       shift       decision  reason
+APP-CH-MISS-A        CH-MISS       SHIFT-A     REJECTED  PENDING_REVIEW:MISSING_READ_PAYLOAD
+APP-CH-NOREG-A       CH-NOREG      SHIFT-A     REJECTED  PENDING_REVIEW:MISSING_REGISTRATION
+APP-CH-UNKNOWN-A     CH-UNKNOWN    SHIFT-A     REJECTED  PENDING_REVIEW:UNKNOWN_READING_GROUP
+APP-CH001-A          CH-001        SHIFT-A     ISSUED    IDEMPOTENT_REPLAY
+APP-CH003-A          CH-003        SHIFT-A     ISSUED    APPROVED_HIGH_RISK
+APP-CH004-ORIG       CH-004        SHIFT-A     ISSUED    IDEMPOTENT_REPLAY
+APP-CH005-A          CH-005        SHIFT-A     ISSUED    IDEMPOTENT_REPLAY
+APP-CH006-B          CH-006        SHIFT-B     ISSUED    IDEMPOTENT_REPLAY
+APP-CH007-B          CH-007        SHIFT-B     ISSUED    IDEMPOTENT_REPLAY
+APP-CH008-B          CH-008        SHIFT-B     REJECTED  SHIFT_FULL
+APP-CH009-A          CH-009        SHIFT-A     REJECTED  BELOW_APPROVAL_LINE
+APP-CH010-A          CH-010        SHIFT-A     ISSUED    IDEMPOTENT_REPLAY
+APP-CH004-NEW        CH-004        SHIFT-A     REJECTED  UNAUTHORIZED
+APP-CH012-A          CH-012        SHIFT-A     ISSUED    APPROVED_HIGH_RISK
+
+可独立回查的回执（按 application/receipt/chamber/batch）
+RCP-ROUND1-INITIAL-APP-CH001-A app=APP-CH001-A chamber=CH-001 shift=SHIFT-A p=0.999423562 batches=B-CH-001-NIGHT seal=OK
+RCP-ROUND1-INITIAL-APP-CH004-ORIG app=APP-CH004-ORIG chamber=CH-004 shift=SHIFT-A p=0.999391627 batches=B-CH-004-NIGHT seal=OK
+RCP-ROUND1-INITIAL-APP-CH005-A app=APP-CH005-A chamber=CH-005 shift=SHIFT-A p=0.998712135 batches=B-CH-005-NIGHT seal=OK
+RCP-ROUND1-INITIAL-APP-CH006-B app=APP-CH006-B chamber=CH-006 shift=SHIFT-B p=0.998745311 batches=B-CH-006-NIGHT seal=OK
+RCP-ROUND1-INITIAL-APP-CH007-B app=APP-CH007-B chamber=CH-007 shift=SHIFT-B p=1.000000000 batches=B-CH-007-NIGHT seal=OK
+RCP-ROUND1-INITIAL-APP-CH010-A app=APP-CH010-A chamber=CH-010 shift=SHIFT-A p=1.000000000 batches=B-CH-010-NIGHT seal=OK
+RCP-ROUND2-CORRECTED-APP-CH003-A app=APP-CH003-A chamber=CH-003 shift=SHIFT-A p=1.000000000 batches=B-CH-003-CORR,B-CH-003-INIT seal=OK
+RCP-ROUND2-CORRECTED-APP-CH012-A app=APP-CH012-A chamber=CH-012 shift=SHIFT-A p=0.999431069 batches=B-CH-012-NIGHT seal=OK
+
+可见时刻
+{
+  "report_correction": {
+    "event": "effective_final_report_correction_visible",
+    "batch_id": "B-CH-003-CORR",
+    "report_id": "R-CH-003-04799-v2",
+    "replaces_report_id": "R-CH-003-04799-v1",
+    "logical_visible_t": 49200,
+    "wall_visible_at": "2026-12-10T16:52:12.867185+00:00",
+    "monotonic_ns": 15322855378410
+  },
+  "arrangement_round2": {
+    "event": "round2_arrangement_visible",
+    "run_id": "ROUND2-CORRECTED",
+    "logical_round_t": 50000,
+    "wall_visible_at": "2026-12-10T16:52:13.827895+00:00",
+    "monotonic_ns": 15323816084983,
+    "issued_receipt_ids": [
+      "RCP-ROUND2-CORRECTED-APP-CH003-A",
+      "RCP-ROUND2-CORRECTED-APP-CH012-A"
+    ]
+  }
+}
+
+acceptance_passed=True  report=/workspace/reports/acceptance/acceptance_report.json

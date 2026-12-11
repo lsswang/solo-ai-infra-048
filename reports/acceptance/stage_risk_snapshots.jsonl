@@ -1,0 +1,3 @@
+{"stage":"ROUND1","chamber_id":"CH-003","report_batch_ids":["B-CH-003-INIT"],"risk_stop":3.749999999915812e-20,"terminal_report_id":"R-CH-003-04799-v1"}
+{"stage":"ROUND2","chamber_id":"CH-003","report_batch_ids":["B-CH-003-CORR","B-CH-003-INIT"],"risk_stop":1.0,"terminal_report_id":"R-CH-003-04799-v2"}
+{"stage":"ROUND1","chamber_id":"CH-004","report_batch_ids":["B-CH-004-NIGHT"],"risk_stop":0.9993916272221902,"receipt_id":"RCP-ROUND1-INITIAL-APP-CH004-ORIG"}

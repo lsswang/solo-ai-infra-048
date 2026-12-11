@@ -1,0 +1,36 @@
+{
+  "approval_line": 0.85,
+  "generated_by": "independent-shift-workstation",
+  "shifts": {
+    "SHIFT-A": {
+      "name": "夜检一班（提前拆检）",
+      "capacity": 6,
+      "authorized_chamber_ids": [
+        "CH-001",
+        "CH-003",
+        "CH-004",
+        "CH-005",
+        "CH-009",
+        "CH-010",
+        "CH-012",
+        "CH-MISS",
+        "CH-UNKNOWN"
+      ],
+      "version": 1,
+      "source": "roster-and-quota-workstation",
+      "visible_t": 47000
+    },
+    "SHIFT-B": {
+      "name": "夜检二班（名额2）",
+      "capacity": 2,
+      "authorized_chamber_ids": [
+        "CH-006",
+        "CH-007",
+        "CH-008"
+      ],
+      "version": 1,
+      "source": "roster-and-quota-workstation",
+      "visible_t": 47000
+    }
+  }
+}

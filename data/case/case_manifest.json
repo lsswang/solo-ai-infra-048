@@ -1,0 +1,60 @@
+{
+  "generated_by": "chamber_risk.generate",
+  "seed": 20261210,
+  "n_benchmark_chambers": 32,
+  "valid_moments_per_benchmark": 4800,
+  "dt_seconds": 10,
+  "anchor_block": 256,
+  "times": {
+    "round1": 48200,
+    "initial_visible": 48000,
+    "table_update": 48600,
+    "late_old_reading": 48700,
+    "correction": 49200,
+    "quota_update": 49700,
+    "roster_update": 49800,
+    "app_a_new": 49860,
+    "round2": 50000
+  },
+  "special": {
+    "CH-001": {
+      "expected": "high_stop",
+      "design": "near-certain Q initial; rare overnight run; long S terminal block"
+    },
+    "CH-002": {
+      "expected": "correct_low_stop_reversed_high"
+    },
+    "CH-003": {
+      "expected_initial": "below_line",
+      "corrected_final_group": "FINAL_S",
+      "correction_batch": "B-CH-003-CORR"
+    },
+    "CH-004": {
+      "expected": "high_stop_permission_withdrawn"
+    },
+    "CH-005": {
+      "expected": "high_stop_legal_shift_a"
+    },
+    "CH-006": {
+      "expected": "high_stop_shift_b_capacity_two"
+    },
+    "CH-007": {
+      "expected": "high_stop_shift_b_capacity_two"
+    },
+    "CH-008": {
+      "expected": "high_stop_shift_b_capacity_two"
+    },
+    "CH-009": {
+      "expected": "below_line"
+    },
+    "CH-010": {
+      "expected": "high_stop_legal_shift_a"
+    },
+    "CH-011": {
+      "expected": "versioned_late_old_report"
+    },
+    "CH-012": {
+      "expected": "high_stop_legal_shift_a"
+    }
+  }
+}

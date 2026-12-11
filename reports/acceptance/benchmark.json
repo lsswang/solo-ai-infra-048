@@ -1,0 +1,146 @@
+{
+  "command": "python -m chamber_risk benchmark",
+  "case_dir": "/workspace/data/case",
+  "runs": 3,
+  "warmup": 1,
+  "warmup_seconds": [
+    0.9005594119989837
+  ],
+  "measured_runs": [
+    {
+      "run": 1,
+      "elapsed_seconds": 0.8934732479992817,
+      "query_count": 50,
+      "result_count": 36,
+      "benchmark_chamber_count": 32,
+      "benchmark_valid_moments": 153600,
+      "application_count": 14,
+      "application_duplicates": 1,
+      "decision_summary": {
+        "total": 14,
+        "issued": 7,
+        "rejected": 7,
+        "replayed": 0,
+        "by_reason": {
+          "PENDING_REVIEW:MISSING_READ_PAYLOAD": 1,
+          "PENDING_REVIEW:MISSING_REGISTRATION": 1,
+          "PENDING_REVIEW:UNKNOWN_READING_GROUP": 1,
+          "APPROVED_HIGH_RISK": 7,
+          "UNAUTHORIZED": 2,
+          "SHIFT_FULL": 1,
+          "BELOW_APPROVAL_LINE": 1
+        }
+      },
+      "peak_rss_mib_after_run": 35.3203125
+    },
+    {
+      "run": 2,
+      "elapsed_seconds": 0.9320936370004347,
+      "query_count": 50,
+      "result_count": 36,
+      "benchmark_chamber_count": 32,
+      "benchmark_valid_moments": 153600,
+      "application_count": 14,
+      "application_duplicates": 1,
+      "decision_summary": {
+        "total": 14,
+        "issued": 7,
+        "rejected": 7,
+        "replayed": 0,
+        "by_reason": {
+          "PENDING_REVIEW:MISSING_READ_PAYLOAD": 1,
+          "PENDING_REVIEW:MISSING_REGISTRATION": 1,
+          "PENDING_REVIEW:UNKNOWN_READING_GROUP": 1,
+          "APPROVED_HIGH_RISK": 7,
+          "UNAUTHORIZED": 2,
+          "SHIFT_FULL": 1,
+          "BELOW_APPROVAL_LINE": 1
+        }
+      },
+      "peak_rss_mib_after_run": 35.3203125
+    },
+    {
+      "run": 3,
+      "elapsed_seconds": 0.8967036329995608,
+      "query_count": 50,
+      "result_count": 36,
+      "benchmark_chamber_count": 32,
+      "benchmark_valid_moments": 153600,
+      "application_count": 14,
+      "application_duplicates": 1,
+      "decision_summary": {
+        "total": 14,
+        "issued": 7,
+        "rejected": 7,
+        "replayed": 0,
+        "by_reason": {
+          "PENDING_REVIEW:MISSING_READ_PAYLOAD": 1,
+          "PENDING_REVIEW:MISSING_REGISTRATION": 1,
+          "PENDING_REVIEW:UNKNOWN_READING_GROUP": 1,
+          "APPROVED_HIGH_RISK": 7,
+          "UNAUTHORIZED": 2,
+          "SHIFT_FULL": 1,
+          "BELOW_APPROVAL_LINE": 1
+        }
+      },
+      "peak_rss_mib_after_run": 35.3203125
+    }
+  ],
+  "max_elapsed_seconds": 0.9320936370004347,
+  "min_elapsed_seconds": 0.8934732479992817,
+  "all_under_8_seconds": true,
+  "peak_rss_mib": 35.3203125,
+  "resource_ru_maxrss_mib": 34.94921875,
+  "rss_limit_mib": 80.0,
+  "rss_within_limit": true,
+  "diagnostics_end": {
+    "pid": 421,
+    "ppid": 420,
+    "ru_maxrss_mib": 34.94921875,
+    "ld_preload": null,
+    "pythonpath": null,
+    "pythonmalloc": null,
+    "sys_executable": "/opt/solo-ai-infra/bin/python",
+    "sys_path": [
+      "/workspace",
+      "/usr/lib/python311.zip",
+      "/usr/lib/python3.11",
+      "/usr/lib/python3.11/lib-dynload",
+      "/opt/solo-ai-infra/lib/python3.11/site-packages"
+    ],
+    "proc_status": {
+      "VmPeak": "43436 kB",
+      "VmSize": "42412 kB",
+      "VmHWM": "35788 kB",
+      "VmRSS": "35144 kB",
+      "RssAnon": "26396 kB",
+      "RssFile": "8748 kB"
+    }
+  },
+  "diagnostics_start": {
+    "pid": 421,
+    "ppid": 420,
+    "ru_maxrss_mib": 16.625,
+    "ld_preload": null,
+    "pythonpath": null,
+    "pythonmalloc": null,
+    "sys_executable": "/opt/solo-ai-infra/bin/python",
+    "sys_path": [
+      "/workspace",
+      "/usr/lib/python311.zip",
+      "/usr/lib/python3.11",
+      "/usr/lib/python3.11/lib-dynload",
+      "/opt/solo-ai-infra/lib/python3.11/site-packages"
+    ],
+    "proc_status": {
+      "VmPeak": "23048 kB",
+      "VmSize": "22956 kB",
+      "VmHWM": "16212 kB",
+      "VmRSS": "16212 kB",
+      "RssAnon": "7720 kB",
+      "RssFile": "8492 kB"
+    }
+  },
+  "passed": true,
+  "rss_note": "peak_rss_mib is Linux /proc VmHWM for the benchmark process after exec; resource_ru_maxrss_mib is also recorded."
+}
